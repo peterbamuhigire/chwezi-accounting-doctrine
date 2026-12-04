@@ -8,6 +8,8 @@ Every output states its reporting basis and cites current support for statutory 
 
 Anything not verified is marked `NOT ASSESSED`. Final statutory output needs a named human reviewer under the finance quality gate.
 
+For a fraud screen, reconcile the eligible invoices to the extract before reporting flag or confirmation rates. For payroll, reconcile approved employee, period, hours and pay category to the imported records. The [worked control reviews](docs/plans/book-kaizen/finance/RESULT.md) show which exceptions to hold even when totals or approval fields match.
+
 ## At a glance
 
 - **108 skills in 17 categories.** Each is a `SKILL.md` under `skills/<category>/<skill>/`.

@@ -31,6 +31,8 @@ Maker, checker, approver, accountant, controller, auditor, administrator. Same p
 
 The role registry enforces the conflicts.
 
+For a period-wide access review, reconcile opening privileges, dated grants and removals, and closing privileges. Check the completeness of the change extract against an independent event record and compare each access interval with its effective approval dates. A temporary grant and removal can disappear from the closing list. Report missing change history separately from an observed approval gap and refer unresolved cases to the controller.
+
 ### Maker-checker
 
 Applies to: payments, refunds, credit notes, manual journals, opening balances, tax settings, supplier master changes, payroll master changes, period reopen, allocation rules.
@@ -56,6 +58,10 @@ Thresholds carry verification-current state (rates change; verify at adoption).
 - Duplicate detection on add (name / TIN / bank account).
 
 ### Payroll master-data controls
+
+Before signing off an externally approved pay-run input, the independent payroll reviewer obtains the version the supervisor approved and the detail actually imported for the run. Match both lists by source line ID (or a documented key unique to each approved line). Identify missing, extra and repeated lines on either side, then compare employee, pay period, hours and pay category on each matched line. A copied signature or a matching total can survive a substitution.
+
+Keep both version references and each difference with the run. Clear a changed value only against a separately authorised correction covering that line, value and pay period. Record the reviewer's disposition and hold sign-off on unresolved differences.
 
 - New employee setup: HR + Payroll + Accountant.
 - Salary change: HR + Payroll + Accountant; reviewed by Controller monthly.

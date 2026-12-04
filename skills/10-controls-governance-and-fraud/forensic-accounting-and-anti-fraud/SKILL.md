@@ -86,6 +86,14 @@ Load references/source-basis.md, references/implementation-rules.md, and the can
 7. Maintain an exception register for missing evidence, stale source-register values, unsupported framework assumptions, unresolved estimates, and review blockers.
 8. Do not promote illustrative examples, assumed facts, or generic rates into client output.
 
+### Reviewing a flagged population
+
+Define the eligible items, period and unit counted (for example, one invoice). Reconcile the screened extract to the independent eligible register by count, control total and occurrences of each source key in both directions. Record any missing, extra or repeated keys. Hold rates that depend on the unreconciled population until the reviewer resolves the differences.
+
+For each flag, keep the triggering observation, source locator, corroborating or contrary evidence, who handled it, and the reviewer’s disposition. A documented shared office can explain an address match. At the review cutoff, link flags and dispositions back to eligible keys. For an item-level rate, count each item once even if several rules flagged it. Keep items with unresolved reviews visible.
+
+Give the numerator and denominator for each rate. For example, if ten of twenty eligible invoices were flagged, the flag rate is 10/20. If five flagged invoices have completed reviews and two of those have confirmed findings, review coverage is 5/10, confirmation among completed reviews is 2/5, and confirmed to date among all flagged invoices is 2/10. Five invoices still await a final disposition. Report a zero denominator as undefined. Selecting the highest-risk invoices first cannot establish fraud prevalence across the eligible population.
+
 ## Acceptance Evidence
 
 - references/source-basis.md lists the official or canonical sources used for this skill and assigns source tiers.
