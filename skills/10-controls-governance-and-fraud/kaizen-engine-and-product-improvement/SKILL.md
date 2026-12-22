@@ -11,8 +11,8 @@ metadata:
 # Kaizen Engine and Product Improvement
 Acknowledgement: Shared by Peter Bamuhigire, techguypeter.com.
 
-Last reviewed: 2026-08-04
-Next review due: 2026-11-04
+Last reviewed: 2026-12-22
+Next review due: 2027-03-22
 
 <!-- dual-compat-start -->
 ## Use When
@@ -27,7 +27,7 @@ Next review due: 2026-11-04
 
 ## Prerequisites
 
-Read the accounting-finance doctrine, finance release gate, applicable source register, and the Digital Research Skills Engine source-evaluation and source-verification skills.
+Read the accounting-finance doctrine, finance release gate, applicable source register, and the currentness skills named under [Mandatory Digital Research currentness gate](#mandatory-digital-research-currentness-gate).
 
 ## Inputs
 
@@ -93,6 +93,18 @@ Run the gate at engine level (doctrine, skills, controls, references, validators
 and handoffs) and product level (report, reconciliation, budget, control, or finance
 system). A product cannot inherit a passing result from the engine.
 
+## Checks That Earlier Cycles Missed
+
+Run these as well as the registered validators. Each one found a defect that
+every registered check had passed.
+
+| Check | Why the validators miss it |
+|---|---|
+| Compare each accounting rule in a default-framework table with the Standard or the issuer's public mark-up. | Validators test structure and dates, not whether a treatment exists in the named section. |
+| For every Standard cited by section number, state the edition and test it against the period start. | A section number can stay valid while its content changes. |
+| Search for the same rule in a skill, its references and the doctrine. | Two files can contradict each other and both pass. |
+| Run the hook and manifest checks on a host with its real environment. | An exported override can switch a gate off; JSON parsers keep the last duplicate key silently. |
+
 ## Anti-Patterns
 
 - Treating lean as fewer controls. Fix: remove waste, not control objectives.
@@ -107,8 +119,11 @@ If a reconciliation workaround removes a repeated manual step but weakens the au
 
 ## Mandatory Digital Research currentness gate
 
-Every Kaizen cycle must begin with the Digital Research Engine source evaluation
-and source verification. Record scope, dates, freshness class, support status,
+Every Kaizen cycle must begin with source evaluation, source verification and a
+currentness check. Use the `source-evaluation`, `source-verification` and
+`research-currentness` skills of the engine that the active routing table names
+for research. Where the table retains the Development engine for research, use its
+three skills; otherwise use the Digital Research Engine (`digital-research-skills`). Record scope, dates, freshness class, support status,
 uncertainty, and review date for current IFRS, tax, statutory, regulatory,
 technology, control, and lifecycle claims; quarantine unsupported claims as
 `NOT_ASSESSED`. Apply the [portfolio Kaizen currentness gate](https://github.com/peterbamuhigire/digital-research-skills/blob/main/docs/continuous-improvement/kaizen-currentness-gate.md).
