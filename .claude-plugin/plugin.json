@@ -1,11 +1,13 @@
 {
   "name": "accounting",
   "version": "1.1.0",
-  "description": "Accounting and finance doctrine skills covering bookkeeping, IFRS/IAS, statutory source controls, close, reporting and review.",
+  "description": "Apply accounting and finance doctrine across bookkeeping, IFRS and IAS, reporting, tax, close, consolidation, and controls.",
   "author": {
     "name": "Peter Bamuhigire",
-    "email": "peter.bamuhigire@gmail.com"
+    "email": "peter.bamuhigire@gmail.com",
+    "url": "https://github.com/peterbamuhigire"
   },
+  "license": "MIT",
   "skills": [
     "./skills/01-foundations/chart-of-accounts-design-and-governance/",
     "./skills/01-foundations/functional-and-presentation-currency/",
@@ -124,10 +126,5 @@
       "description": "Run this engine's enforcement hooks (e.g. destructive-command gate, banned-font gate where applicable). Disable hook enforcement while keeping skills and agents available.",
       "default": true
     }
-  },
-  "description": "Apply accounting and finance doctrine across bookkeeping, IFRS and IAS, reporting, tax, close, consolidation, and controls.",
-  "author": {
-    "name": "Peter Bamuhigire",
-    "url": "https://github.com/peterbamuhigire"
   }
 }
