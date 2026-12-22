@@ -12,6 +12,8 @@ This register is the root-level source map for standards and statutory facts use
 
 **Freshness notice (2026-10-31):** the Uganda VAT registration threshold row below is a historical record of 2026-07-08. The machine-readable register now carries `UG-VAT-REG-THRESHOLD` as a `draft` entry recording that URA's own VAT page and FY2026-27 VAT guide state UGX 300,000,000 a year and UGX 75,000,000 over three consecutive months; the amending Act and its commencement date were not located, so the threshold stays blocked for final use. Keys in this file other than those that also appear in `doctrine/source-register/` are not maintained as machine keys; resolve statutory values through the machine-readable register.
 
+**Freshness notice (2026-12-22):** the `IFRS-SMES-2025-3ED` row below predates the consolidation exception that the IASB issued on 2026-11-30, effective for periods beginning on or after 2027-01-01. Use `IF-IFRS-SMES-THIRD-EDITION` in the machine-readable register and [the third-edition transition reference](../../doctrine/references/ifrs-for-smes-third-edition-transition.md). The NSSF, IFRS and Kenya entries of the machine-readable register were re-read on this date. The Uganda Revenue Authority site refused connections, so no URA entry was refreshed. This notice does not renew the rest of this register.
+
 ## Usage States
 
 | State | Meaning | Final-output use |

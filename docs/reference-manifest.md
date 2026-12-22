@@ -204,7 +204,7 @@ State values:
 | `https://ura.go.ug/wp-content/uploads/2024/12/Taxation-Handbook-FY-2024-25.pdf` | external | tax reviewer | source evidence | URA Taxation Handbook seed source. |
 | `https://ura.go.ug/storage/2025/01/THE-EFRIS-HANDBOOK-2024-25-2.pdf` | external | tax reviewer | source evidence | URA EFRIS Handbook seed source. |
 | `https://www.nssfug.org/about-us/membership/` | external | payroll reviewer | source evidence | NSSF Uganda seed source. |
-| `https://kra.go.ke/individual/filing-paying/types-of-taxes/value-added-tax` | external | Kenya tax reviewer | source evidence | KRA VAT seed source. |
+| `https://www.kra.go.ke/individual/filing-paying/types-of-taxes/value-added-tax` | external | Kenya tax reviewer | source evidence | KRA VAT seed source. |
 | `https://www.kra.go.ke/online-services/etims` | external | Kenya tax reviewer | source evidence | KRA eTIMS seed source. |
 
 ## Deprecated References
