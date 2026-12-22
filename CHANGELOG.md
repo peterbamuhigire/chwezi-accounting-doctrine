@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-22 - Overall Kaizen
+
+- **Accounting correction.** Section 24 of IFRS for SMEs has one grant
+  recognition model (paragraph 24.4). The engine had offered an "accrual model"
+  election; seven files are corrected. Review any SME grant policy or posting
+  rule built from the earlier text. (`2a78932`)
+- Investment property under Section 16 is no longer described as a free choice,
+  and Section 17 now names the revaluation model. (`2a78932`)
+- The IFRS for SMEs tables state their edition. The third-edition transition
+  reference lists what changes on 2027-01-01 and records the consolidation
+  exception issued on 2026-11-30. (`2a78932`)
+- Source register: NSSF, 16 IFRS entries and two Kenya entries re-read; no entry
+  promoted. (`943a5c5`)
+- Packaging: duplicate keys removed from `.claude-plugin/plugin.json`; the
+  copyright line reads "Peter Bamuhigire / Chwezi Core Systems"; licence terms
+  are unchanged (MIT). (`9efde9d`)
+- Checks: hermetic hook tests, forward-slash drive paths, `python3` fallback,
+  hook and manifest checks in CI, `install.sh` executable. (`b6239df`)
+- The Kaizen skill routes research through the engine the routing table names and
+  lists four checks that validators miss. (`bf1e432`)
+- Record: `docs/kaizen/2026-12-22-overall-kaizen.md`.
+
 ## 2026-10-31 - Documentation update after Kaizen pass 2
 
 Documentation only; no skill, doctrine or tool changed.

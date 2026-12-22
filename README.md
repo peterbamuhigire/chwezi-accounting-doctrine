@@ -14,10 +14,11 @@ For a fraud screen, reconcile the eligible invoices to the extract before report
 
 - **108 skills in 17 categories.** Each is a `SKILL.md` under `skills/<category>/<skill>/`.
 - **30 source-register entries** for Uganda, Kenya, Rwanda, Tanzania and South Africa: 28 `draft`, 1 `verified-current` and 1 `superseded`. A draft entry cannot support final statutory output.
-- **56 unit tests and 17 PowerShell gate checks.** The Python and Node checks run without PowerShell.
-- **Published score 58.2/100** on 31 October 2026 (raw and capped). The weakest dimension is standards currency, at 48/100.
+- **75 unit tests and 17 PowerShell gate checks**, all passing on 22 December 2026. The Python and Node checks run without PowerShell.
+- **Published score 59.1/100** on 22 December 2026 (raw and capped). The weakest dimension is accessibility, at 50/100, because it has not been assessed.
 - **Runs in Claude Code and Codex.** The checks need Git, Node.js 18 or later, and Python 3.11 or later with PyYAML.
-- **Next date gate: 2026-11-17.** The NSSF register entry passes its recheck date and two tests start to fail.
+- **Next date gate: 2027-01-22.** The NSSF register entry passes its recheck date and two tests start to fail.
+- **IFRS for SMEs changes edition on 2027-01-01.** Read the [third-edition transition reference](doctrine/references/ifrs-for-smes-third-edition-transition.md) before any SME work for a 2027 period.
 
 ## Start here
 
@@ -28,7 +29,7 @@ For a fraud screen, reconcile the eligible invoices to the extract before report
    /plugin install accounting@chwezi-accounting
    ```
 
-2. **Check a clone.** Expect `Ran 56 tests` and exit 0. This needs PyYAML.
+2. **Check a clone.** Expect `Ran 75 tests` and exit 0. This needs PyYAML.
 
    ```sh
    python3 -m unittest discover -s tests -p 'test_*.py'
@@ -52,6 +53,7 @@ For a fraud screen, reconcile the eligible invoices to the extract before report
 - [Installation](#installation): Claude Code, installer scripts, Codex, manual use
 - [Validation](#validation): every check, what it needs and what it returns
 - [Quality and improvement](#quality-and-improvement): score, open findings and date gates
+- [What the December 2026 kaizen improved](#what-the-december-2026-kaizen-improved)
 - [What the October 2026 kaizen improved](#what-the-october-2026-kaizen-improved)
 - [References](#references) and [Contributing and licence](#contributing-and-licence)
 
@@ -153,7 +155,7 @@ The engine has 108 active skills in 17 categories, discovered from `skills/<cate
 
 ### Frameworks it applies
 
-- **Reporting:** the IFRS Accounting Standards (IAS and IFRS, including IFRS 18); the IFRS for SMEs Accounting Standard (third edition), the default framework for small and medium entities; IFRS S1 and S2; IPSAS.
+- **Reporting:** the IFRS Accounting Standards (IAS and IFRS, including IFRS 18); the IFRS for SMEs Accounting Standard, the default framework for small and medium entities (2015 edition for periods beginning before 2027-01-01, 2025 third edition after that); IFRS S1 and S2; IPSAS.
 - **Audit and ethics:** the IAASB International Standards on Auditing and ISQM; the IESBA Code of Ethics.
 - **Controls and risk:** the COSO Internal Control - Integrated Framework; the IIA Three Lines Model; the NIST Cybersecurity Framework and AI Risk Management Framework.
 - **Other:** WCAG 2.2; the FATF Recommendations; the OECD Transfer Pricing Guidelines; the GHG Protocol Corporate Standard.
@@ -398,7 +400,7 @@ bash install.sh --scope project --dry-run
 bash install.sh --scope project
 ```
 
-- `install.sh` is committed without the executable bit, so run it through `bash`. `./install.sh` fails with "Permission denied".
+- Since 2026-12-22 `install.sh` is committed with the executable bit, so `./install.sh` also works on Linux and macOS in a fresh clone.
 - On Windows PowerShell, run `./install.ps1 --scope project`.
 - Installed files are recorded in `.chwezi/install-state.json` under the target root. `node scripts/install-engine.js doctor --scope project` checks an installation.
 
@@ -423,23 +425,23 @@ Clone the repository and point the agent at this README and [`AGENTS.md`](AGENTS
 
 - Run every command from the repository root. None of them modifies a tracked file.
 - Every Python check needs PyYAML (`python3 -m pip install pyyaml`), except `tools/check_machine_paths.py`, which uses only the standard library.
-- The suite uses `unittest`, so `pytest` is optional: `python3 -m pytest tests` collects the same 56 tests.
-- No registered check needs Pandoc, Mermaid, a browser or LibreOffice. The 16 PowerShell checks that do not call Python passed with the network disabled.
+- The suite uses `unittest`, so `pytest` is optional: `python3 -m pytest tests` collects the same 75 tests.
+- No registered check needs Pandoc, Mermaid, a browser or LibreOffice.
 
 ### Python and Node checks (no PowerShell)
 
-Verified on Linux on 2026-10-31.
+Run on Windows 11 with Python 3.12.0 and Node.js on 2026-12-22; every command gave the result in the last column. Last run on Linux on 2026-10-31, before the newest tests were added.
 
 | Command | What it checks | Passes when |
 |---|---|---|
-| `python3 -m unittest discover -s tests -p 'test_*.py'` | 56 tests: source-register tools, machine-path guard, routing proxy, skill frontmatter, approval adapter, orchestration guidance, Section 10 example, source-to-report fixture. | Exit 0. |
+| `python3 -m unittest discover -s tests -p 'test_*.py'` | 75 tests: source-register tools, IFRS for SMEs edition guard, packaging manifests and licence, machine-path guard, routing proxy, skill frontmatter, approval adapter, orchestration guidance, Section 10 example, source-to-report fixture. | Exit 0. |
 | `python3 tools/check_frontmatter_yaml.py --root .` | YAML frontmatter of all 108 skills. | Exit 0 and `"state": "pass"`. |
 | `python3 tools/source_register_integrity.py` | Each register entry (fields, state, recheck date, archive file) and every cited source key. | Exit 0: no errors. Exit 1: errors. Exit 2: unreadable. |
 | `python3 tools/check_machine_paths.py` | No drive letter, home directory or mount path in active content. | Exit 0. |
 | `python3 tools/route_proxy.py --fixture tests/router-map/fixtures/section10-after-close.json` (and `source-register-skill.json`) | Tier-2 lexical routing regression over labelled queries. A guard, not live routing. | Exit 0: every case ranks its expected skill first by a margin of at least 0.05. |
 | `python3 tools/source_register_lookup.py --jurisdiction UG --register paye --date 2026-10-15` | Which register entry applies on a date, and whether it may support final output. | Exit 0 final use allowed, 3 refused, 2 no entry, 1 unreadable. The PAYE example exits 3 today because that entry is `draft`. |
 | `python3 tests/agent-integration/test_accounting_agent_contract.py` | The `.skills-engine/engine-manifest.yaml` contract. It looks for a sibling `chwezi-engine-agents/catalog/engines.yaml` and prints `NOT ASSESSED` when that is absent. | Exit 0. |
-| `node hooks/test-destructive-bash-gate.js` and `node hooks/test-plugin-hook-config.js` | The destructive-command gate (61 cases) and the hook configuration (7 cases). | Exit 0. |
+| `node hooks/test-destructive-bash-gate.js` and `node hooks/test-plugin-hook-config.js` | The destructive-command gate (61 cases) and the hook configuration (7 cases). The gate test ignores hook settings exported by the host. | Exit 0. |
 | `node scripts/generate-plugin-manifest.js --engine . --check` | The Claude plugin manifest is current with the `skills/` directory (108 skills). | Exit 0. |
 
 Notes on the table:
@@ -459,18 +461,19 @@ The gate fails closed on a non-zero exit or missing JSON. `-Json` prints the rep
 
 Limits that apply:
 
-- The frontmatter check calls `python` (not `python3`) and needs PyYAML. A host that has only `python3` fails the aggregate script at that check. Provide a `python` command, or run `python3 tools/check_frontmatter_yaml.py --root .` directly.
+- The frontmatter check uses `python`, or `python3` when `python` is absent, and needs PyYAML. It fails closed when neither exists.
 - On Linux, install PowerShell 7, or run the checks in the `mcr.microsoft.com/powershell` image with the checkout mounted read-only. That image has no Python.
-- On 2026-10-31 the 16 checks other than the frontmatter wrapper each ran in that image one by one with `-Json -Strict` and exited 0. The aggregate script was not run end to end on Linux, and Windows PowerShell 5.1 was not run in that cycle.
-- CI (`.github/workflows/doctrine-validation.yml`) runs the unit tests and the strict gate on `windows-latest` with Python 3.12 and PyYAML. `.skills-engine/engine-manifest.yaml` registers only the strict gate, for Windows. The Python checks above are not registered there.
+- On 2026-12-22 the aggregate script ran end to end on Windows PowerShell 5.1: state `pass`, 17 of 17 checks, 0 findings. It has not been run end to end on Linux.
+- CI (`.github/workflows/doctrine-validation.yml`) runs the unit tests, the hook tests, the manifest check and the strict gate on `windows-latest` with Python 3.12 and PyYAML. `.skills-engine/engine-manifest.yaml` registers only the strict gate, for Windows. The Python checks above are not registered there.
 
 ## Quality and improvement
 
-The engine improves through dated kaizen cycles. Each cycle keeps its evidence in seven files: scope and evidence, baseline scorecard, backlog, experiment log, validation record, final report and next cycle.
+The engine improves through dated kaizen cycles. Each cycle records its scope, baseline, findings, fixes, validation and open work.
 
 ### Where the records are
 
-- [`docs/kaizen/2026-10-engine-kaizen-pass-2/`](docs/kaizen/2026-10-engine-kaizen-pass-2/) holds the latest cycle (31 October 2026). Start with its [final report](docs/kaizen/2026-10-engine-kaizen-pass-2/05-final-report.md) and [next cycle](docs/kaizen/2026-10-engine-kaizen-pass-2/06-next-cycle.md).
+- [`docs/kaizen/2026-12-22-overall-kaizen.md`](docs/kaizen/2026-12-22-overall-kaizen.md) is the latest cycle.
+- [`docs/kaizen/2026-10-engine-kaizen-pass-2/`](docs/kaizen/2026-10-engine-kaizen-pass-2/) holds the cycle of 31 October 2026. Start with its [final report](docs/kaizen/2026-10-engine-kaizen-pass-2/05-final-report.md) and [next cycle](docs/kaizen/2026-10-engine-kaizen-pass-2/06-next-cycle.md).
 - [`docs/kaizen/2026-10-engine-kaizen/`](docs/kaizen/2026-10-engine-kaizen/) holds the cycle of 29 October 2026.
 - Earlier records are in [`docs/kaizen/2026-08-27-advanced-ifrs/`](docs/kaizen/2026-08-27-advanced-ifrs/), [`docs/audits/`](docs/audits/) and [`docs/continuous-improvement/`](docs/continuous-improvement/). The [documentation index](docs/README.md) lists the rest of `docs/`.
 - What the two October cycles changed is under [What the October 2026 kaizen improved](#what-the-october-2026-kaizen-improved).
@@ -478,36 +481,57 @@ The engine improves through dated kaizen cycles. Each cycle keeps its evidence i
 
 ### Latest published score
 
-- At the end of pass 2 the raw mean is 58.2/100 and the published capped score is 58.2/100 (`min(raw, 65)`).
-- On 29 October the raw mean was 57.3/100 and the capped score 57.3/100.
+- On 22 December 2026 the raw mean is 59.1/100 and the published capped score is 59.1/100 (`min(raw, 65)`). The starting point that day was 56.1.
+- On 31 October the score was 58.2/100 and on 29 October 57.3/100, raw and capped.
 - These are the cycle owner's evidence-bounded assessment, not an independent audit. The cap does not clear any source, legal, financial or release blocker.
-- The weakest dimension is standards currency (48/100).
+- The weakest dimensions are accessibility (50/100, not assessed) and standards currency (52/100).
 
 ### Open findings that matter to a user
 
 - **Register state.** 30 entries: 28 `draft`, 1 `superseded` and 1 `verified-current`. Draft entries cannot support final statutory output.
-- **Open Uganda items.** Local service tax, withholding tax, the VAT registration threshold, PAYE (reviewer and archive) and the FY2026-27 EFRIS handbook. The Kenya, Rwanda, Tanzania and South Africa packs are skeletons.
-- **Overdue rechecks.** Seven draft entries are past their recheck date. A recheck date moves only after the source has been read again.
-  - Dated 2026-08-14: `KE-ETIMS-SKELETON`, `KE-VAT-SKELETON`, `UG-EFRIS-HANDBOOK-2024-25`, `UG-EXCHANGE-RATE-SOURCE-HIERARCHY`, `UG-INCOME-TAX-RULES` and `UG-VAT-RETURN-PACK-SOURCE`.
-  - Dated 2026-10-27: `UG-LST-RATES`.
+- **Open Uganda items.** Local service tax, withholding tax, the VAT registration threshold, PAYE (reviewer and archive) and the FY2026-27 EFRIS handbook. The URA site closed every connection without a reply on 2026-12-22, so no URA entry could be rechecked. The Kenya, Rwanda, Tanzania and South Africa packs are skeletons.
+- **Overdue rechecks.** Six draft entries are past their recheck date. A recheck date moves only after the source has been read again.
+  - Dated 2026-08-14: `UG-EFRIS-HANDBOOK-2024-25`, `UG-EXCHANGE-RATE-SOURCE-HIERARCHY`, `UG-INCOME-TAX-RULES` and `UG-VAT-RETURN-PACK-SOURCE`.
+  - Dated 2026-10-27: `UG-LST-RATES`. Dated 2026-11-29: `UG-EFRIS-HANDBOOK-FY2026-27`.
+- **IFRS for SMEs third edition.** The engine states what changes, but it has no worked third-edition example, and no IFRS professional has reviewed the new table. The text of the consolidation exception issued on 2026-11-30 was not read.
+- **Grant accounting correction.** Until 2026-12-22 the engine offered an "accrual model" for government grants under IFRS for SMEs. No such model exists. Review any SME grant policy built from earlier versions.
 - **NSSF.** `UG-NSSF-MEMBERSHIP-CONTRIBUTIONS` is `verified-current`, but its `verifier` text records a page re-read and names no reviewer. The schema requires a named reviewer for that state. Until that changes, the lookup tool answers "final use allowed" for NSSF.
 - **NSSF decision, still open.** Name a reviewer, or demote the entry to `verified-with-caveat` (item D5 in `06-next-cycle.md` of pass 2).
-- **Not run.** Live-model routing, a Tier 3 behavioural run, a controller or professional review, Windows PowerShell 5.1, remote CI and a public marketplace test.
+- **Skill review dates.** 201 stamps in 186 skill, doctrine, governance and rules files carry a "next review due" date that has passed. They were not moved, because the content was not re-reviewed.
+- **Not run.** Live-model routing, a Tier 3 behavioural run, a controller or professional review and a public marketplace test.
 
 ### Date-triggered gates
 
-Checked on 2026-10-31 by running the checkers with a later date and by moving the entry's recheck date in a scratch copy.
+Checked on 2026-12-22 by running the integrity tool with `--as-of`.
 
 | Date | What changes |
 |---|---|
-| 2026-11-17 | The NSSF entry passes its recheck date (2026-11-16). The integrity tool exits 1, two tests fail and the lookup refuses final use for NSSF. |
-| 2026-11-29, 2026-12-26 and 2026-12-29 | Seven more draft entries pass their recheck dates (two, one and four entries). They add attention items only. |
+| 2026-12-27 to 2027-01-01 | Four more URA draft entries pass their recheck dates (PAYE on 26 December; VAT rate, VAT threshold and withholding tax on 29 December). They add attention items only. |
+| 2027-01-22 | The NSSF entry passes its recheck date (2027-01-21). The integrity tool and the strict gate fail, two tests fail and the lookup refuses final use for NSSF. |
+| 2027-02-01 | The two Kenya entries pass their recheck dates (attention items). |
+| 2027-03-23 and 2027-04-01 | The IFRS entries pass their recheck dates (attention items). |
 
-- **2026-11-17 detail.** `python3 tools/source_register_integrity.py` exits 1 with `INT-008`. `test_live_register_has_no_integrity_errors` and `test_cli_exit_codes` in `tests/test_source_register_integrity.py` fail. `source_register_lookup.py` returns exit 3 (final use refused) for NSSF.
-- **The PowerShell check was not run with a future date.** `tools/check-source-register.ps1` raises `SRC-005` in strict mode by its code. That code reads the system date and has no `--as-of` option.
-- **Action for 2026-11-17.** Re-read the NSSF membership page, resolve the reviewer decision above, then move the recheck date.
-- **Later dates.** With `--as-of 2026-12-30` the integrity tool reports no error other than the NSSF one. The lookup tool already refuses final use of any draft entry. Recheck each source before its date.
-- 2026-12-29 is also the internal re-audit date of pass 2. It is not a statutory deadline.
+- **Action before 2027-01-22.** Re-read the NSSF membership page, resolve the reviewer decision above, then move the recheck date.
+- The entry has already lapsed twice: from 2026-11-17 until the recheck of 2026-11-20, and from 2026-12-21 until the recheck of 2026-12-22.
+
+## What the December 2026 kaizen improved
+
+One cycle ran on 22 December 2026. The [full record](docs/kaizen/2026-12-22-overall-kaizen.md) holds the evidence, the scorecard and the open work.
+
+1. **Wrong grant rule removed.** The engine let an SME elect an "accrual model" for government grants. Section 24 has one model, based on performance conditions. Seven files are corrected and a test guards the wording. `2a78932`
+2. **IFRS for SMEs editions separated.** The default tables described the 2015 edition without saying so, days before the 2025 edition becomes mandatory. They now name their edition and link to a table of what changes. `2a78932`
+3. **Investment property contradiction fixed.** Two files disagreed; fair value is conditional, not a free choice. `2a78932`
+4. **Sources re-read.** NSSF, 16 IFRS entries and two Kenya entries. The register now records the consolidation exception that the IASB issued on 30 November 2026. `943a5c5`
+5. **Packaging defect fixed.** `plugin.json` held duplicate `description` and `author` keys, and the manifest check had been failing outside CI. A test now rejects duplicates. `9efde9d`
+6. **Checks made dependable.** The hook tests no longer fail when the host exports an override, the path scan catches forward-slash drive paths, and CI runs the hook and manifest checks. `b6239df`
+
+| Measure | Start of 22 December | End | Basis |
+|---|---:|---:|---|
+| Unit tests passing | 64 of 66 | 75 of 75 | Full suite. |
+| Strict gate | `fail` (16 of 17 checks) | `pass` (17 of 17) | Windows PowerShell 5.1. |
+| Destructive-command gate cases | 17 of 61 | 61 of 61 | This host exports `CHWEZI_GATEGUARD=off`. |
+| Plugin manifest check | stale | current | `generate-plugin-manifest.js --check`. |
+| Register errors and attention items | 1 and 10 | 0 and 7 | Integrity tool. |
 
 ## What the October 2026 kaizen improved
 
@@ -542,7 +566,7 @@ Unless an item says otherwise, its before and after counts were re-measured on 2
 
 ### Before and after
 
-| Measure | 29 Oct start | 31 Oct start | Now | Basis |
+| Measure | 29 Oct start | 31 Oct start | 31 Oct end | Basis |
 |---|---:|---:|---:|---|
 | Unit tests (`python3 -m unittest discover -s tests -p 'test_*.py'`) | 20 | 23 | 56 | Re-measured on archived `ff33ff1`, `7bc6a02` and the current tree. |
 | Registered strict-gate checks | 12 | 17 | 17 | Re-measured: entries in `tools/validate-doctrine.ps1`. |
@@ -575,4 +599,4 @@ Changes follow the working rules in [`AGENTS.md`](AGENTS.md) and the always-on r
 
 Improvement work follows the cycle Observe, Baseline, Select, Experiment, Check, Standardise, Teach, Re-measure.
 
-The licence is MIT; see [`LICENSE`](LICENSE). The author is Peter Bamuhigire of Chwezi Core Systems.
+The licence is MIT; see [`LICENSE`](LICENSE). Copyright (c) 2026 Peter Bamuhigire / Chwezi Core Systems.

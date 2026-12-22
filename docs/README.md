@@ -27,7 +27,8 @@ Dated records describe the repository as it stood on their date. Their counts, s
 
 | Folder | Content |
 |---|---|
-| [`kaizen/2026-10-engine-kaizen-pass-2/`](kaizen/2026-10-engine-kaizen-pass-2/) | Latest kaizen cycle (31 October 2026): seven files from scope to next cycle. Open work and owner decisions are in [`06-next-cycle.md`](kaizen/2026-10-engine-kaizen-pass-2/06-next-cycle.md). |
+| [`kaizen/2026-12-22-overall-kaizen.md`](kaizen/2026-12-22-overall-kaizen.md) | Latest kaizen cycle (22 December 2026): baseline, findings, fixes, scorecard, validation and open work in one record. |
+| [`kaizen/2026-10-engine-kaizen-pass-2/`](kaizen/2026-10-engine-kaizen-pass-2/) | Kaizen cycle of 31 October 2026: seven files from scope to next cycle. Open work and owner decisions are in [`06-next-cycle.md`](kaizen/2026-10-engine-kaizen-pass-2/06-next-cycle.md). |
 | [`kaizen/2026-10-engine-kaizen/`](kaizen/2026-10-engine-kaizen/) | Kaizen cycle of 29 October 2026. |
 | [`kaizen/2026-10-readme-kaizen/`](kaizen/2026-10-readme-kaizen/readme-kaizen-record.md) | README kaizen of 31 October 2026: baseline metrics, what changed, and the conventions for editing the README. |
 | [`kaizen/2026-10-31-october-changes-detail.md`](kaizen/2026-10-31-october-changes-detail.md) | Full notes behind the README section "What the October 2026 kaizen improved". |
