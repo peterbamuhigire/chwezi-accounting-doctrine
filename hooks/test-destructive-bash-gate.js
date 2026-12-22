@@ -14,6 +14,17 @@ const path = require('path');
 
 const HOOK = path.join(__dirname, 'destructive-bash-gate.js');
 
+// The gate reads these from its environment. A host that exports one (an
+// administrator override such as CHWEZI_GATEGUARD=off, for example) would
+// otherwise switch the gate off for every case and report false failures.
+const HOST_SETTINGS = [
+  'CHWEZI_GATEGUARD',
+  'CHWEZI_GATE_EXTRA_PATTERNS',
+  'CLAUDE_PLUGIN_OPTION_HOOKS_ENABLED',
+];
+const baseEnv = { ...process.env };
+for (const name of HOST_SETTINGS) delete baseEnv[name];
+
 function run(input, env = {}) {
   let cwd = process.cwd();
   try {
@@ -25,7 +36,7 @@ function run(input, env = {}) {
     input,
     encoding: 'utf8',
     cwd,
-    env: { ...process.env, ...env },
+    env: { ...baseEnv, ...env },
   });
   return { code: result.status, stderr: result.stderr };
 }

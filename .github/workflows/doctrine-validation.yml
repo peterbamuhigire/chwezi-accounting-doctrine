@@ -30,6 +30,16 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py'
           exit $LASTEXITCODE
 
+      - name: Test the hooks and the plugin manifest
+        shell: powershell
+        run: |
+          node hooks/test-destructive-bash-gate.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node hooks/test-plugin-hook-config.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/generate-plugin-manifest.js --engine . --check
+          exit $LASTEXITCODE
+
       - name: Run strict validation harness
         shell: powershell
         run: |

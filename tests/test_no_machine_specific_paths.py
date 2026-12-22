@@ -20,6 +20,7 @@ paths = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(paths)
 
 DRIVE = "C" + ":" + "\\" + "wamp64" + "\\" + "www" + "\\" + "some-engine"
+DRIVE_SLASH = "C" + ":" + "/" + "wamp64" + "/" + "www"
 HOME = "/" + "home" + "/" + "someone" + "/" + "checkout"
 MOUNT = "/" + "mnt" + "/" + "c" + "/" + "projects"
 
@@ -70,6 +71,12 @@ class NegativeControlTests(unittest.TestCase):
         findings = self.tree.scan()["findings"]
         self.assertEqual([f["path"] for f in findings], ["skills/a/SKILL.md"])
         self.assertEqual(findings[0]["hits"][0]["pattern"], "windows-drive-path")
+
+    def test_forward_slash_drive_path_is_reported_and_a_url_is_not(self):
+        self.tree.write("skills/a/SKILL.md", f"Run {DRIVE_SLASH} first.\n")
+        self.tree.write("skills/b/SKILL.md", "See https://example.org/a and `file:line`.\n")
+        findings = self.tree.scan()["findings"]
+        self.assertEqual([f["path"] for f in findings], ["skills/a/SKILL.md"])
 
     def test_home_directory_and_mount_paths_are_reported(self):
         self.tree.write("references/a.md", f"Clone to {HOME}\n")

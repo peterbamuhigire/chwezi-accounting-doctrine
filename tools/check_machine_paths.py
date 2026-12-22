@@ -5,9 +5,9 @@ must not name a drive letter, a user's home directory or a mount point.
 Dated history (``docs/`` apart from the listed templates, ``integration/``)
 is out of scope: it records what was true when it was written.
 
-A small allowlist covers lines the portfolio package injects into
-``AGENTS.md``. It is a ceiling per file, not a licence: adding a path line to
-an allowlisted file raises the count and fails the scan.
+A small allowlist covers fake paths used as test input. It is a ceiling per
+file, not a licence: adding a path line to an allowlisted file raises the count
+and fails the scan.
 
 Exit codes: 0 no findings; 1 findings; 2 a scanned file could not be read.
 The tool never writes and never reaches the network.
@@ -35,8 +35,6 @@ SKIP_PARTS = ("__pycache__", "node_modules", ".git")
 
 # path -> (maximum matching lines, reason). Ceilings, not exemptions.
 ALLOWLIST = {
-    "AGENTS.md": (2, "portfolio-managed blocks (currentness gate, craft contract); "
-                     "owned by the portfolio package, not by this engine"),
     "hooks/test-destructive-bash-gate.js": (11, "fake Windows paths used as test "
                      "inputs for the destructive-command gate; they name no real location"),
 }
@@ -45,6 +43,8 @@ ALLOWLIST = {
 # this file does not match its own patterns.
 PATTERNS = (
     ("windows-drive-path", re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:\\+[A-Za-z0-9_$.~-]")),
+    # Forward-slash form. The negative lookahead keeps URL schemes ("x://") out.
+    ("windows-drive-path", re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:/(?!/)[A-Za-z0-9_$.~-]")),
     ("unix-home-path", re.compile(r"(?<![A-Za-z0-9_.-])/(?:home|Users)/[A-Za-z0-9._-]+/")),
     ("mount-path", re.compile(r"(?<![A-Za-z0-9_.-])/mnt/[a-z]/")),
 )
