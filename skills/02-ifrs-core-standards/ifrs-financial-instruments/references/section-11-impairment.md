@@ -1,6 +1,6 @@
 # Section 11 Impairment for Basic Financial Instruments
 
-IFRS for SMEs Section 11 uses an indicator-based impairment approach for basic financial instruments.
+IFRS for SMEs Section 11 uses an indicator-based impairment approach for basic financial instruments. The third edition (2025) keeps this incurred-loss model and extends it to contract assets (11.7A).
 
 ## Scope
 

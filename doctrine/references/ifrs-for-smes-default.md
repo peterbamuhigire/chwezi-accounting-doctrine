@@ -2,6 +2,8 @@
 
 IFRS for SMEs is the practical default for the typical Chwezi client. This file lists the sections that drive most of the engineering, configuration, and reporting decisions.
 
+> **Edition.** Section numbers and treatments here follow the 2015 (second) edition, which applies to periods beginning before 2027-01-01. The third edition is mandatory for periods beginning on or after that date: it replaces the revenue model in Section 23, makes Section 12 Fair Value Measurement and merges financial instruments into Section 11. Before using any row for a 2027 or later period, or for early adoption, apply `doctrine/references/ifrs-for-smes-third-edition-transition.md`.
+
 ## Why IFRS for SMEs by default
 
 Most Chwezi clients are private companies, NGOs, schools, clinics, retailers, agribusinesses, and hospitality operators with no public accountability. For these clients the simplifications in IFRS for SMEs (cost-based PPE, no comprehensive impairment testing, simplified financial instruments, simplified income tax, no segment reporting, no EPS, no interim reporting) reduce build, audit, and operating cost without losing the IFRS conceptual framework.
@@ -24,15 +26,15 @@ Most Chwezi clients are private companies, NGOs, schools, clinics, retailers, ag
 | 13 | Inventories | Cost formula choice (FIFO, weighted average — **never LIFO**), NRV, allocation of overheads. |
 | 14 | Investments in associates | Equity method. |
 | 15 | Investments in joint ventures | Cost or equity method choice. |
-| 16 | Investment property | Cost or fair-value-through-P&L choice. |
-| 17 | Property, plant and equipment | Cost model, depreciation methods, useful lives, residual values. |
+| 16 | Investment property | Fair value through profit or loss when measurable reliably without undue cost or effort; otherwise the Section 17 cost model. Not a free choice (16.7). |
+| 17 | Property, plant and equipment | Cost or revaluation model by class (17.15), depreciation methods, useful lives, residual values. |
 | 18 | Intangible assets other than goodwill | Cost, amortisation, no internally generated brands. |
 | 19 | Business combinations and goodwill | Purchase method, goodwill amortised over useful life (max 10 years if unable to estimate). |
 | 20 | Leases | Lessee classification finance vs operating. Materially simpler than IFRS 16. |
 | 21 | Provisions and contingencies | Provisions register, contingent disclosure workflow. |
 | 22 | Liabilities and equity | Classification, compound instruments. |
 | 23 | Revenue | Recognition for sale of goods, rendering of services, construction, interest, royalties, dividends. |
-| 24 | Government grants | Performance / accrual model; grants linked to assets / income. |
+| 24 | Government grants | One model (24.4): income when receivable if there are no specified future performance conditions; otherwise only when the conditions are met. No accrual model. |
 | 25 | Borrowing costs | Expensed (default), capitalisation not permitted under SMEs. |
 | 26 | Share-based payment | Equity-settled and cash-settled. |
 | 27 | Impairment of assets | Inventories, other assets, goodwill. Simplified vs IAS 36. |
@@ -54,7 +56,7 @@ Most Chwezi clients are private companies, NGOs, schools, clinics, retailers, ag
 | Development costs (internally generated intangibles) | Expensed. | IAS 38 — capitalised if criteria met. |
 | Leases (lessee) | Operating vs finance classification. | IFRS 16 — single on-balance-sheet model. |
 | Financial instruments | Sections 11 and 12, simplified. | IFRS 9 — full classification, ECL. |
-| Investment property | Cost model OR fair value through P&L (entity choice for all). | IAS 40 — cost or fair value through P&L. |
+| Investment property | Fair value through P&L if measurable reliably without undue cost or effort; otherwise cost model. No policy choice. | IAS 40 — cost or fair value through P&L. |
 | Goodwill | Amortised. Impairment indicators reviewed. | IAS 36 — annual impairment test only. |
 | Income tax | Section 29 — temporary differences approach. | IAS 12 — substantially similar but more disclosure. |
 | Revenue | Section 23 — risks-and-rewards-of-ownership / completion-stage. | IFRS 15 — five-step model. |
@@ -77,4 +79,4 @@ Promotion is a policy-change event under Section 10 with full reviewer sign-off 
 
 The default build set for a Chwezi SME client supports: Sections 2–11, 13, 17, 18, 20 (operating-lease default), 21, 23, 24, 27, 28 (DC default), 29, 30, 32, 33. Sections 9 (consolidation), 14, 15, 16, 19, 22, 26, 31, 34 are opt-in feature modules switched on by client profile. Section 34 agriculture is the standard module for agribusiness clients (see the `ias-agriculture` skill).
 
-Last reviewed: 2026-05-12. Next review due: 2026-11-12.
+Last reviewed: 2026-05-12. Next review due: 2026-11-12. Sections 16, 17, 24 and the edition note checked on 2026-12-22; the other rows were not re-reviewed.

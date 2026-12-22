@@ -19,6 +19,15 @@ Revenue recognition policy in Chwezi systems follows IFRS for SMEs Section 23 by
 
 ## Section 23 (IFRS for SMEs) summary
 
+Fix the edition first:
+
+| Period begins | Model |
+|---|---|
+| Before 2027-01-01, no early adoption | 2015 edition, summarised below. |
+| On or after 2027-01-01, or early adoption | 2025 third edition: a five-step model (contract, promises, transaction price, allocation, recognition as promises are fulfilled; 23.3). Contracts in progress follow transition paragraphs A27 to A36. See `doctrine/references/ifrs-for-smes-third-edition-transition.md`. |
+
+### 2015 edition
+
 Revenue from sale of goods is recognised when:
 
 1. The entity has transferred to the buyer the significant risks and rewards of ownership.
@@ -46,7 +55,7 @@ Interest, royalties, and dividends have specific rules (effective-interest, accr
 The entity's `Framework:` header determines the standard:
 
 - IFRS → IFRS 15.
-- IFRS for SMEs → Section 23.
+- IFRS for SMEs → Section 23 of the edition in force for the period.
 
 Where outcome is materially the same, the system uses one engine; the framework header drives disclosure differences.
 
@@ -73,9 +82,9 @@ Where outcome is materially the same, the system uses one engine; the framework 
 
 ### Timing
 
-- **Point-in-time:** when control transfers (delivery, acceptance, transfer of risks and rewards under Section 23).
+- **Point-in-time:** when control transfers (delivery, acceptance, transfer of risks and rewards under Section 23 of the 2015 edition).
 - **Over-time:** when one of the IFRS 15 over-time criteria is met; output method or input method to measure progress.
-- **Construction-type:** Section 23 mandates % of completion when outcome reliable.
+- **Construction-type:** Section 23 of the 2015 edition mandates % of completion when outcome reliable.
 
 ### Contract assets and liabilities
 
@@ -129,7 +138,8 @@ VAT applies at the point of supply per the country's VAT Act; this may not coinc
 
 ## Forbidden patterns
 
-- Recognising revenue when the conditions in step 5 / Section 23.14 are not met (blocker).
+- Applying the 2015 risks-and-rewards model to an SME period beginning on or after 2027-01-01, other than to contracts in progress under the prospective transition option (blocker).
+- Recognising revenue when the conditions in step 5 / the Section 23 recognition criteria of the edition in force are not met (blocker).
 - Recognising gross when the entity is acting as agent (blocker).
 - Cash-basis revenue presented as IFRS-compliant (blocker).
 - Mixing percentage-of-completion and completed-contract within the same project type (blocker without policy change).

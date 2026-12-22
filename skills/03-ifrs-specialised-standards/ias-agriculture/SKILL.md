@@ -31,7 +31,7 @@ A biological asset (a living animal or plant) is measured at fair value less cos
 | Agricultural produce at point of harvest | Fair value less costs to sell. | None — harvested produce always at fair value at harvest under both standards. |
 | Agricultural produce post-harvest | Inventory at Section 13 / IAS 2 (cost or NRV). | n/a |
 | Bearer plants (full IFRS) | PPE under IAS 16 (cost or revaluation). | n/a |
-| Bearer plants (IFRS for SMEs) | Section 34 fair-value where measurable; otherwise cost. | |
+| Bearer plants (IFRS for SMEs) | 2015 edition: Section 34 fair value where measurable, otherwise cost. 2025 edition: Section 17 where separately measurable at initial recognition without undue cost or effort. | |
 
 ## Build implications
 
@@ -124,7 +124,7 @@ Sector overlay accounts (added in agribusiness entities):
 
 ### Plantation crops (coffee, tea)
 
-- Bearer plants under IAS 16 / Section 34 fair-value where measurable.
+- Bearer plants: IAS 16 under full IFRS; under IFRS for SMEs, the edition decides (see the measurement table).
 - Annual crops as biological assets.
 - Harvest event at picking.
 

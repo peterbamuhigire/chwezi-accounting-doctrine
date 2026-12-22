@@ -63,6 +63,11 @@ Sections 11 and 12 remain separately routed for eligible SME reporting.
 
 ## IFRS for SMEs route
 
+The next paragraph uses 2015 edition numbering. In the third edition, mandatory
+for periods beginning on or after 2027-01-01, Section 11 covers all financial
+instruments and Section 12 is Fair Value Measurement. Impairment stays an
+incurred-loss model in both editions, and the option to apply IAS 39 is removed.
+
 Section 11 covers basic instruments such as cash, deposits, trade receivables,
 payables and simple loans using its own recognition, measurement and impairment
 requirements. Section 12 routes other instruments such as options, forwards and

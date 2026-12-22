@@ -18,7 +18,7 @@ Use this decision tree to select IFRS for SMEs versus full IFRS for planning and
 | Simple leases and rentals | Section 20 unless full IFRS selected. |
 | Simple receivables, payables, and loans | Section 11. |
 | Complex financing, derivatives, or hedge accounting | Full IFRS review required. |
-| Multi-element contracts or significant variable consideration | Check whether Section 23 is sufficient; full IFRS 15 may be needed by policy. |
+| Multi-element contracts or significant variable consideration | 2015 edition: check whether Section 23 is sufficient; full IFRS 15 may be needed by policy. 2025 edition: apply the Section 23 five-step model. |
 | Donor-funded NGO | IFRS for SMEs unless donor agreement says otherwise. |
 | Agriculture SME | Section 34 agriculture with fair-value evidence. |
 

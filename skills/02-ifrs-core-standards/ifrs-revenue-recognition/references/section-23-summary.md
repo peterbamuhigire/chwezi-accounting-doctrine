@@ -1,5 +1,7 @@
 # Section 23 Revenue Summary
 
+This summary covers the **2015 edition**. For periods beginning on or after 2027-01-01, or on early adoption, the third edition replaces it with a five-step model; see `doctrine/references/ifrs-for-smes-third-edition-transition.md`. Contracts in progress at initial application may stay on this model only under the prospective transition option (A27(b), A32).
+
 IFRS for SMEs Section 23 recognises revenue when economic benefits are probable and the amount can be measured reliably. The detailed trigger depends on the transaction type.
 
 ## Sale of goods

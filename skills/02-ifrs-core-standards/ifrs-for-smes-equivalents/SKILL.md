@@ -18,6 +18,8 @@ IFRS for SMEs is the practical default for typical Chwezi clients. This skill is
 
 ## Cross-reference table
 
+> **Edition.** Section numbers and treatments here follow the 2015 (second) edition, which applies to periods beginning before 2027-01-01. The third edition is mandatory for periods beginning on or after that date: it replaces the revenue model in Section 23, makes Section 12 Fair Value Measurement and merges financial instruments into Section 11. Before using any row for a 2027 or later period, or for early adoption, apply `doctrine/references/ifrs-for-smes-third-edition-transition.md`.
+
 | Full IFRS | IFRS for SMEs section | Practical differences |
 |---|---|---|
 | IAS 1 Presentation | Section 3, 4, 5, 6 | SMEs reduce minimum line items; OCI presentation simpler. |
@@ -29,7 +31,7 @@ IFRS for SMEs is the practical default for typical Chwezi clients. This skill is
 | IAS 16 PPE | Section 17 | SMEs allow cost or revaluation model (similar). SMEs do not require detailed component depreciation in the same way. |
 | IAS 17 / IFRS 16 Leases | Section 20 | **Material difference.** SMEs retain operating-vs-finance classification for lessees; IFRS 16 puts all leases on the balance sheet (with exemptions). |
 | IAS 19 Employee benefits | Section 28 | SMEs simplify the DB plan accounting (more disclosure than detailed actuarial); short-term and termination benefits similar. |
-| IAS 20 Government grants | Section 24 | SMEs use the performance model OR the accrual model; election by entity. |
+| IAS 20 Government grants | Section 24 | **Material difference.** One model with no election: income when receivable, or when specified future performance conditions are met (24.4). IAS 20 instead matches the grant to the related costs. |
 | IAS 21 FX | Section 30 | Substantially aligned. |
 | IAS 23 Borrowing costs | Section 25 | **Material difference.** SMEs expense all borrowing costs; full IFRS capitalises on qualifying assets. |
 | IAS 24 Related-party disclosures | Section 33 | Substantially aligned. |
@@ -48,8 +50,8 @@ IFRS for SMEs is the practical default for typical Chwezi clients. This skill is
 | IFRS 7 / 9 Disclosures | Section 11.39 onwards | SMEs require fewer financial-instrument disclosures. |
 | IFRS 8 Segments | Not required by SMEs | SMEs do not mandate segment reporting. |
 | IFRS 10, 11, 12 Consolidation, JVs | Section 9, 15 | SMEs offer cost / equity / fair-value model choices. |
-| IFRS 13 Fair value | Section 11 paragraphs on fair value | SMEs simpler; less explicit hierarchy disclosure. |
-| IFRS 15 Revenue | Section 23 | **Material difference for complex contracts.** SMEs use risks-and-rewards / stage of completion; IFRS 15 uses five-step. Outcome converges for simple sales. |
+| IFRS 13 Fair value | Section 11 (2015); Section 12 (2025) | 2015: simpler, less explicit hierarchy disclosure. 2025: its own section with a Level 1 to 3 hierarchy. |
+| IFRS 15 Revenue | Section 23 | **Material difference for complex contracts.** 2015: risks-and-rewards / stage of completion. 2025: simplified five-step model aligned with IFRS 15. Outcome converges for simple sales. |
 | IFRS 16 Leases | Section 20 | See IAS 17 row. |
 | IFRS 17 Insurance contracts | Not in SMEs | Out of scope for typical Chwezi clients. |
 
@@ -79,6 +81,8 @@ IFRS for SMEs is the practical default for typical Chwezi clients. This skill is
 ## Forbidden patterns
 
 - Mixing frameworks within a single entity-period without policy-change documentation (blocker).
+- Citing Section 12 or Section 23 without stating the edition, or applying 2015 revenue rules to a period beginning on or after 2027-01-01 (blocker).
+- Electing an "accrual model" for government grants under IFRS for SMEs; neither edition has one (blocker).
 - Applying IFRS 16 lessee accounting to an SME book without explicit selection of full IFRS (blocker).
 - Capitalising development costs under IFRS for SMEs (blocker).
 - Capitalising borrowing costs under IFRS for SMEs (blocker).
@@ -86,6 +90,7 @@ IFRS for SMEs is the practical default for typical Chwezi clients. This skill is
 ## Files
 
 - `SKILL.md`.
+- `doctrine/references/ifrs-for-smes-third-edition-transition.md` for the differences between the 2015 and 2025 editions.
 - `references/full-ifrs-to-sme-mapping.md` — full cross-reference with paragraph numbers.
 - `references/client-profile-decision-tree.md` — flowchart for framework selection.
 

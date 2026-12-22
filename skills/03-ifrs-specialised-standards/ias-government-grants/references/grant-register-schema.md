@@ -10,7 +10,7 @@ The grant register is the controlling record for government grants, donor assist
 | `grantor` | yes | Government agency, donor, foundation, or partner. |
 | `recipient_entity` | yes | Legal entity receiving the grant. |
 | `framework` | yes | IFRS for SMEs Section 24 or full IFRS IAS 20. |
-| `model` | yes | Performance model, accrual model, IAS 20 gross, or IAS 20 net presentation. |
+| `model` | yes | Section 24 no-condition, Section 24 performance-condition, IAS 20 gross, or IAS 20 net presentation. There is no Section 24 accrual model. |
 | `currency` | yes | Contract currency. |
 | `approved_amount` | yes | Total committed amount. |
 | `agreement_date` | yes | Signed agreement date. |
@@ -24,7 +24,7 @@ The grant register is the controlling record for government grants, donor assist
 | Field | Rule |
 |---|---|
 | `condition_id` | One row per performance, time, reporting, matching-fund, or asset-use condition. |
-| `recognition_trigger` | Receipt, eligible cost incurred, milestone achieved, asset depreciation, or condition waived. |
+| `recognition_trigger` | Proceeds receivable, eligible cost incurred, milestone achieved, or condition waived. Asset depreciation is valid under IAS 20 only. |
 | `evidence_required` | Agreement, donor approval, milestone report, asset register, or utilisation report. |
 | `recognition_state` | Not met, partly met, met, failed, waived, or repayable. |
 
