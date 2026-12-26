@@ -89,6 +89,8 @@ references before applying this skill.
 7. Maintain an exception register for missing evidence, stale source-register values, unsupported framework assumptions, unresolved estimates, and review blockers.
 8. Do not promote illustrative examples, assumed facts, or generic rates into client output.
 
+Apply the forecast version and cash variance checks in references/implementation-rules.md. Retain each forecast as issued and reconcile the subsequent result.
+
 ## Acceptance Evidence
 
 - references/source-basis.md lists the official or canonical sources used for this skill and assigns source tiers.

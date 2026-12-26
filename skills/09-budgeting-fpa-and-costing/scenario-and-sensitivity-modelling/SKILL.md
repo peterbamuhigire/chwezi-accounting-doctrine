@@ -86,6 +86,8 @@ Load references/source-basis.md, references/implementation-rules.md, and the can
 7. Maintain an exception register for missing evidence, stale source-register values, unsupported framework assumptions, unresolved estimates, and review blockers.
 8. Do not promote illustrative examples, assumed facts, or generic rates into client output.
 
+Apply the settlement, instalment and replacement tests in references/implementation-rules.md. Retain the baseline, downside, reversal and recalculation evidence.
+
 ## Acceptance Evidence
 
 - references/source-basis.md lists the official or canonical sources used for this skill and assigns source tiers.

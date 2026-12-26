@@ -27,7 +27,7 @@ This skill covers budget ownership, forecast cadence, variance explanation, scen
 
 ## Data Contract
 
-Minimum fields: entity_id, period_id, framework, jurisdiction, functional_currency, source_id, source_document_ref, event_date, posting_date, account_code, dimension_set, amount, currency, evidence_ref, policy_ref, judgement_ref, eview_status, exception_status.
+Minimum fields: entity_id, period_id, framework, jurisdiction, functional_currency, source_id, source_document_ref, event_date, posting_date, account_code, dimension_set, amount, currency, evidence_ref, policy_ref, judgement_ref, review_status, exception_status.
 
 ## Rejection Rules
 
@@ -40,6 +40,22 @@ Reject or hold the artefact when:
 - a disclosure, policy, estimate, or judgement lacks reviewer routing;
 - an integration event lacks an idempotency key or source checksum;
 - AI or automation attempts to approve, post, or release without human approval where judgement is involved.
+
+## Challenge a forecast before using it
+
+- Tie one real unit to capacity, paid volume, gross bill, indirect tax, contribution, collections and cash available for debt. Name the term for each customer and supplier group, including immediate settlement. Reconcile opening claims plus billings less receipts and authorised adjustments to closing claims. Change timing once. A later receipt alone must leave income unchanged and affect cash and debtors by equal, opposite amounts.
+- Show the first month and amount of minimum unrestricted cash including opening, the protected amount, the actual shortfall and the first full repayment. For one unrestricted cash injection satisfying overlapping tests, take the largest simultaneous requirement across periods. Keep legally separate pools and cumulative spending distinct. Bridge earnings to money available to withdraw in ordinary words.
+- Test the specific promise on which repayment depends. Hold a delayed expansion at launch volume and remove only avoidable step costs, or test the price customers actually accepted. Do not silently add seats, turns, headcount or margin to rescue a weak case. Expose the decision that changes.
+- Cross-check instalments by discounting their dated cash flows, including a zero-rate case. Verify a replacement allowance against a dated quote, available earmark, timing and supported yield. Keep transfers separate from expenses and supplier payments. If quotes are missing, report the policy as unproven.
+- Freeze the dated base, distinguish model revisions from input scenarios, then rerun the same cases after changing logic. Save, reopen, edit and recalculate the delivered workbook. Record an independently derived expectation and the observed effect downstream. Refresh all dependent plan and deck numbers or mark the old snapshots stale.
+
+Method references by supplied PDF page are Tom Y. Sawyer, *Financial Modeling for Business Owners and Entrepreneurs*, 91–99, 120, 230–242 and 259, Neil Hogg, *Business Forecasting Using Financial Models*, 113–115, 169–175 and 225, and the IBP Research and Editorial Staff, *Business and Financial Planning Tables Desk Book*, 25, 35–38 and 88–89. Derive the arithmetic afresh. Historical examples do not establish local terms, current tax law or accounting policy.
+
+**Exception exercise.** With no tax or costs in this isolated example, bill 100 and defer 25% of the receipt one month. Show 100 revenue, 75 cash received and 25 receivable. With no further billings collect 25 next month and close at zero. Restoring immediate payment must unwind the scenario without changing historical postings. If a credit note or bad debt occurs, route it separately for evidence and approval. A term loan of 120 over twelve equal monthly payments at zero interest repays 10 each month. Fail the review if either control cannot be reproduced.
+
+## Review the first worksheet and financing summary
+
+For a plan model, reconcile every displayed funding amount, liquidity minimum and coverage ratio on its opening sheet to the dated schedules. Display units, case, horizon and cash definition alongside the numbers. The opening sheet should link directly to inputs, debt, cash and exceptions. Keep artwork separate from formula cells. Confirm the selected case, loan amount and warning level update after editing a saved copy. Distinguish a normal operating month from the opening year, interest-only cover from full repayment and bank cash from funds available after commitments. Reconcile these distinctions to the lender presentation and printed plan. Formatting cannot substitute for an evidenced financial review.
 
 ## Release Gate
 

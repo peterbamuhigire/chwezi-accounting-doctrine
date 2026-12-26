@@ -27,7 +27,7 @@ This skill covers budget ownership, forecast cadence, variance explanation, scen
 
 ## Data Contract
 
-Minimum fields: entity_id, period_id, framework, jurisdiction, functional_currency, source_id, source_document_ref, event_date, posting_date, account_code, dimension_set, amount, currency, evidence_ref, policy_ref, judgement_ref, eview_status, exception_status.
+Minimum fields: entity_id, period_id, framework, jurisdiction, functional_currency, source_id, source_document_ref, event_date, posting_date, account_code, dimension_set, amount, currency, evidence_ref, policy_ref, judgement_ref, review_status, exception_status.
 
 ## Rejection Rules
 
@@ -40,6 +40,14 @@ Reject or hold the artefact when:
 - a disclosure, policy, estimate, or judgement lacks reviewer routing;
 - an integration event lacks an idempotency key or source checksum;
 - AI or automation attempts to approve, post, or release without human approval where judgement is involved.
+
+## Preserve the forecast that informed the decision
+
+Keep the approved budget, each forecast as issued, actuals and the next decision case separately identifiable. Tag each with its cutoff, owner, data version, formula version and open assumptions. A changed calculation requires rerunning comparable cases. Never relabel the original forecast as revised actuals.
+
+For the first material variance, split price, volume, mix, timing and one-off effects without overlap. Reconcile the bridge to the total change. Roll opening receivables, inventory and payables forward and reconcile collections and disbursements to the bank forecast. Sum flows and carry closing balances. Show the lowest available cash and its date against the minimum. Record the action, approver, deadline and next forecast check. If evidence is absent keep the value unknown and the decision conditional.
+
+Method pointers by supplied PDF page are Neil Hogg, *Business Forecasting Using Financial Models*, 113–115 and 169–175, and Tom Y. Sawyer, *Financial Modeling for Business Owners and Entrepreneurs*, 91–99, 120 and 259. These support planning technique only. Retain applicable standards, source checks and approval controls.
 
 ## Release Gate
 
